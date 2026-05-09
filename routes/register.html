@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online voting System - Registration</title>
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        function validate() {
+            const fileInput = document.querySelector('input[name="photo"]');
+            const file = fileInput.files[0];
+            const maxSize = 2 * 1024 * 1024;
+
+            if (file.size > maxSize) {
+                alert("File size is more than 2MB");
+                return false;
+            }
+
+        const nameInput = document.querySelector('input[name="name"]');
+        const fullNamePattern = /^[a-zA-Z]+ [a-zA-Z]+$/;
+        if (!fullNamePattern.test(nameInput.value)) {
+            alert("Please enter your full name (first and last name).");
+            return false;
+        }
+
+        return true;
+    }
+    </script>
+</head>
+<body>
+    <h1>Online voting System</h1>
+    <hr>
+    <h3>Registration</h3>
+    <form action="../api/register.php" method="POST" enctype="multipart/form-data" onsubmit="return validate()">
+        <input type="text" name="name" placeholder="Enter your full name" required>
+        <input type="text" name="mobile" placeholder="Enter your number" required pattern="\d{10}" maxlength="10" title="Please enter a valid 10-digit phone number"><br><br>
+        <input type="password" name="password" placeholder="Password" required minlength="4" title="Password must be at least 4 characters long">
+        <input type="password" name="cpassword" placeholder="Confirm password" required><br><br>
+        <input type="text" name="address" placeholder="Address" required ><br><br>
+        Upload image:<input type="file" name="photo"><br><br>
+        <button style="padding: 10px; font-size: 16px; border: none; border-radius: 5px; background-color: #3498db; color: white; cursor: pointer; transition: background-color 0.3s ease;">Register</button><br><br>
+        Already user?<a href="../index.html">Login here</a>
+    </form>
+</body>
+</html>

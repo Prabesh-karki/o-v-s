@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header">
+        <h1>Online Voting System</h1>
+    </div>
+    <hr>
+    <div id="body">
+        <form action="api/login.php" method="POST">
+            <h3>Login</h3>
+            <input type="number" name="mobile" placeholder="Enter your number" required><br><br>
+            <input type="password" name="password" placeholder="Enter password" required><br><br>
+            <br><br>
+            <button id="login" type="submit">Login</button><br><br>
+             New account?  <a href="routes/register.html">Register here</a><br><br>
+            Login as <a href="admin_login.php">Admin</a>
+        </form>
+    </div>
+</body>
+</html>
+
